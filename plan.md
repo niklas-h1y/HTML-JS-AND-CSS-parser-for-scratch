@@ -23,7 +23,7 @@ This checklist tracks implementation in the standard Scratch 3 project. A checke
 - [ ] Fix corrupted text around list-item boundaries (including stray characters).
 - [ ] Fix horizontal wrapping, vertical spacing, and link overflow.
 - [ ] Verify nested tags and mixed text nodes render in source order.
-- [x] Change drag handling to redraw once after a completed drag instead of redrawing continuously while dragging.\n- [ ] Verify parser and renderer behavior on touch devices in standard Scratch 3.
+- [x] Change drag handling to redraw only after an actual drag; a simple green-flag tap no longer triggers an extra render. (Code change; runtime verification pending)\n- [ ] Verify parser and renderer behavior on touch devices in standard Scratch 3.
 
 ## CSS
 - [x] Preserve raw opening-tag attributes in the Attrs list.
