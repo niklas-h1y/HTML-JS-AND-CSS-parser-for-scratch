@@ -1,0 +1,26 @@
+name: Build Scratch project
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate and package .sb3
+        run: python scripts/build.py
+      - name: Upload Scratch project
+        uses: actions/upload-artifact@v4
+        with:
+          name: scratch-project
+          path: dist/HTML-CSS-Parser.sb3
+          if-no-files-found: error
