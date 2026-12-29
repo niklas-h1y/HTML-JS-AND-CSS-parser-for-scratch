@@ -16,9 +16,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Check for source project
+        id: source
+        shell: bash
+        run: |
+          if [ -f project/source.sb3 ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "Scratch source project found."
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::project/source.sb3 is not in the repository yet. Build and artifact upload are being skipped; add the original Scratch project there to enable them."
+          fi
       - name: Validate and package .sb3
+        if: steps.source.outputs.present == 'true'
         run: python scripts/build.py
       - name: Upload Scratch project
+        if: steps.source.outputs.present == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: scratch-project
