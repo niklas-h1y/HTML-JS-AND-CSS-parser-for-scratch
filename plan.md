@@ -1,6 +1,6 @@
 # Development plan
 
-This checklist tracks implementation in the standard Scratch 3 project. A checked item means the corresponding code or repository automation is present; it does not imply full in-runtime verification unless explicitly stated.
+This checklist tracks implementation in the standard Scratch 3 project. A checked item means the corresponding code or repository automation is present; it does not imply full in-runtime verification unless explicitly stated. The current rendering defects remain open.
 
 ## Repository and packaging
 - [x] Keep the editable Scratch project extracted under `project/`.
@@ -19,11 +19,11 @@ This checklist tracks implementation in the standard Scratch 3 project. A checke
 - [x] Include link handling for `a` elements and store their `href` values.
 - [x] Include `br` and `hr` handling.
 - [x] Include basic list-item marker handling for `li`.
-- [ ] Fix duplicate text rendering.
+- [ ] Fix duplicate text rendering (still reproduced in user-provided screenshots).
 - [ ] Fix corrupted text around list-item boundaries (including stray characters).
 - [ ] Fix horizontal wrapping, vertical spacing, and link overflow.
 - [ ] Verify nested tags and mixed text nodes render in source order.
-- [ ] Verify parser and renderer behavior on touch devices in standard Scratch 3.
+- [x] Change drag handling to redraw once after a completed drag instead of redrawing continuously while dragging.\n- [ ] Verify parser and renderer behavior on touch devices in standard Scratch 3.
 
 ## CSS
 - [x] Preserve raw opening-tag attributes in the Attrs list.
